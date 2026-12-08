@@ -8,9 +8,13 @@ Task Runner Multi adds a view to VS Code Explorer for running multiple instances
 
 This independent fork of [Task Runner by Sana Ajani](https://github.com/sana-ajani/taskrunner-code) uses the extension ID `lucjanbanaszak.task-runner-multi`.
 
+## Demo
+
+![The Demo worker task starts twice, shows the [2] counter, and both instances end when Stop is clicked.](assets/task-runner-multi-demo.gif)
+
 ## Install
 
-Requires VS Code 1.101 or later in the 1.x series. Open the Command Palette, run **Extensions: Install from VSIX…**, and select `task-runner-multi-1.0.1.vsix`.
+Requires VS Code 1.101 or later in the 1.x series. Open the Command Palette, run **Extensions: Install from VSIX…**, and select `task-runner-multi-1.0.2.vsix`.
 
 ## Run multiple instances
 
@@ -47,7 +51,7 @@ The extension is written in plain JavaScript with no runtime npm dependencies. O
 
 ```sh
 npm test
-npx @vscode/vsce package --no-dependencies --allow-missing-repository
+npx @vscode/vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links
 ```
 
 `npm test` checks the JavaScript syntax. The package command writes the installer to the repository root.
@@ -55,3 +59,5 @@ npx @vscode/vsce package --no-dependencies --allow-missing-repository
 ## License
 
 The `LICENSE` file contains the MIT license and original copyright notice. It is included in the repository and the VSIX.
+
+OpenAI Codex assisted with development, testing, and documentation for this fork.

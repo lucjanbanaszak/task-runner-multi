@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Added a short README demo showing two concurrent task instances and the Stop action.
+
 ## 1.0.1
 
 - First release under the independent `lucjanbanaszak.task-runner-multi` extension ID.
