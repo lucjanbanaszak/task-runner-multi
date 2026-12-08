@@ -1,0 +1,135 @@
+{
+  "name": "task-runner-multi",
+  "displayName": "Task Runner Multi",
+  "description": "Start and stop multiple instances of VS Code tasks from Explorer.",
+  "icon": "check.png",
+  "version": "1.0.1",
+  "publisher": "lucjanbanaszak",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "tasks",
+    "packages",
+    "execute"
+  ],
+  "galleryBanner": {
+    "color": "#d7ede1"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:task-runner-multi"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Task Runner Multi",
+      "properties": {
+        "task-runner-multi.source": {
+          "type": "string",
+          "default": "*",
+          "description": "The type of tasks to show. Use \"Workspace\" to show only tasks defined in tasks.json. Use \"*\" to show all tasks. Separate multiple task types with a comma"
+        },
+        "task-runner-multi.prefix": {
+          "type": "string",
+          "default": "",
+          "description": "A case-sensitive prefix to filter tasks by. The prefix is removed from the displayed name."
+        },
+        "task-runner-multi.separator": {
+          "type": "string",
+          "default": ":| - |\\/|\\\\",
+          "description": "Regular expression used to group tasks. An empty value disables grouping by name."
+        },
+        "task-runner-multi.auto-expand-limit": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "description": "Maximum number of tasks in a group to auto-expand sub-groups."
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "task-runner-multi",
+          "name": "Task Runner Multi"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "task-runner-multi.refresh",
+        "title": "Refresh",
+        "icon": {
+          "light": "assets/light/refresh.svg",
+          "dark": "assets/dark/refresh.svg"
+        }
+      },
+      {
+        "command": "task-runner-multi.show-task",
+        "title": "Pokaż terminal zadania",
+        "icon": {
+          "light": "assets/information-circle.png",
+          "dark": "assets/information-circle.png"
+        }
+      },
+      {
+        "command": "task-runner-multi.stop-task",
+        "title": "Zakończ wszystkie instancje zadania",
+        "icon": {
+          "light": "assets/button-stop.svg",
+          "dark": "assets/button-stop.svg"
+        }
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "task-runner-multi.refresh",
+          "when": "view == task-runner-multi",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "task-runner-multi.stop-task",
+          "when": "view == task-runner-multi && (viewItem == running || viewItem == runningWithTerminal)",
+          "group": "inline@1"
+        },
+        {
+          "command": "task-runner-multi.stop-task",
+          "when": "view == task-runner-multi && (viewItem == running || viewItem == runningWithTerminal)",
+          "group": "task@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "task-runner-multi.show-task",
+          "when": "false"
+        },
+        {
+          "command": "task-runner-multi.stop-task",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --check src/extension.js && node --check src/taskProvider.js && node --check src/taskRuns.js"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "src/",
+    "assets/",
+    "check.png",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}
